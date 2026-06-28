@@ -1,0 +1,54 @@
+USING RUNNER: behave.runner:Runner
+Feature: Apple Store Automation # features/apple.feature:1
+
+  Scenario: Search for iPhone  # features/apple.feature:3
+    Given I am on the homepage # features/steps/apple_steps.py:5
+    When I search for "iPhone" # features/steps/apple_steps.py:12
+      Traceback (most recent call last):
+        File "C:\Users\user\WebstormProjects\apple-store-selenium-tests\my_env\Lib\site-packages\behave\model.py", line 1991, in run
+          match.run(runner.context)
+        File "C:\Users\user\WebstormProjects\apple-store-selenium-tests\my_env\Lib\site-packages\behave\matchers.py", line 105, in run
+          self.func(context, *args, **kwargs)
+        File "features\steps\apple_steps.py", line 15, in step_search
+          search_field = context.browser.find_element(By.CSS_SELECTOR, "#search")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\user\WebstormProjects\apple-store-selenium-tests\my_env\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 899, in find_element
+          return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "C:\Users\user\WebstormProjects\apple-store-selenium-tests\my_env\Lib\site-packages\selenium\webdriver\remote\webdriver.py", line 492, in execute
+          self.error_handler.check_response(response)
+        File "C:\Users\user\WebstormProjects\apple-store-selenium-tests\my_env\Lib\site-packages\selenium\webdriver\remote\errorhandler.py", line 232, in check_response
+          raise exception_class(message, screen, stacktrace)
+      selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"css selector","selector":"#search"}
+        (Session info: chrome=149.0.7827.158); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+      Stacktrace:
+      	chromedriver!GetHandleVerifier [0x7ff7143a3fa5+14925]
+      	chromedriver!GetHandleVerifier [0x7ff7143a4000+14980]
+      	chromedriver!(No symbol) [0x7ff713ee793d]
+      	chromedriver!(No symbol) [0x7ff713f41aad]
+      	chromedriver!(No symbol) [0x7ff713f41dac]
+      	chromedriver!(No symbol) [0x7ff713f927d7]
+      	chromedriver!(No symbol) [0x7ff713f8f39b]
+      	chromedriver!(No symbol) [0x7ff713f3401c]
+      	chromedriver!(No symbol) [0x7ff713f34f43]
+      	chromedriver!GetHandleVerifier [0x7ff714987591+5f7f11]
+      	chromedriver!GetHandleVerifier [0x7ff714981902+5f2282]
+      	chromedriver!GetHandleVerifier [0x7ff7149a7115+617a95]
+      	chromedriver!GetHandleVerifier [0x7ff7143c1dce+3274e]
+      	chromedriver!GetHandleVerifier [0x7ff7143ca82c+3b1ac]
+      	chromedriver!GetHandleVerifier [0x7ff7143ad744+1e0c4]
+      	chromedriver!GetHandleVerifier [0x7ff7143ad8d4+1e254]
+      	chromedriver!GetHandleVerifier [0x7ff714391447+1dc7]
+      	KERNEL32!BaseThreadInitThunk [0x7ff86e707604+14]
+      	ntdll!RtlUserThreadStart [0x7ff86e9826a1+21]
+
+    Then I should see results  # None
+
+
+Errored scenarios:
+  features/apple.feature:3  Search for iPhone
+
+0 features passed, 0 failed, 1 error, 0 skipped
+0 scenarios passed, 0 failed, 1 error, 0 skipped
+1 step passed, 0 failed, 1 error, 1 skipped
+Took 0min 3.753s

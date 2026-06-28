@@ -1,0 +1,9 @@
+[tool.poetry.dependencies]
+selenium = "^4.10.0"
+pytest = "^7.4.0"
+allure-python-commons = "^2.19.0"
+pytest-allure = "*"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
